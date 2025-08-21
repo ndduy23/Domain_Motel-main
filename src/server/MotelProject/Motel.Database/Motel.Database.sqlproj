@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>Motel.Database</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{0266640f-5024-4cca-9729-e773296ddae7}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql100DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>Motel.Database</RootNamespace>
+    <AssemblyName>Motel.Database</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <GenerateCreateScript>True</GenerateCreateScript>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="Tables" />
+    <Folder Include="Tables\Auth" />
+    <Folder Include="Tables\Common" />
+    <Folder Include="Tables\Lesters" />
+    <Folder Include="Tables\Media" />
+    <Folder Include="Tables\Payment" />
+    <Folder Include="Tables\Post" />
+    <Folder Include="Tables\Retener" />
+    <Folder Include="Tables\Territories" />
+    <Folder Include="Tables\Schem" />
+    <Folder Include="ProcedureStored" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="Tables\Auth\Auth_ActionLog.sql" />
+    <Build Include="Tables\Auth\Auth_Assign.sql" />
+    <Build Include="Tables\Auth\Auth_Permission.sql" />
+    <Build Include="Tables\Auth\Auth_Roles.sql" />
+    <Build Include="Tables\Auth\Auth_User.sql" />
+    <Build Include="Tables\Auth\Auth_UserRoles.sql" />
+    <Build Include="Tables\Auth\Auth_UsersLog.sql" />
+    <Build Include="Tables\Auth\Auth_UserToken.sql" />
+    <Build Include="Tables\Common\Log.sql" />
+    <Build Include="Tables\Lesters\Lesters.sql" />
+    <Build Include="Tables\Media\Download.sql" />
+    <Build Include="Tables\Media\Picture.sql" />
+    <Build Include="Tables\Media\PictureBinary.sql" />
+    <Build Include="Tables\Post\Category.sql" />
+    <Build Include="Tables\Post\PackageTypePost.sql" />
+    <Build Include="Tables\Post\PostComment.sql" />
+    <Build Include="Tables\Post\PostRental_Picture_Mapping.sql" />
+    <Build Include="Tables\Post\PostTag.sql" />
+    <Build Include="Tables\Post\PostTagMapping.sql" />
+    <Build Include="Tables\Post\RentalPost.sql" />
+    <Build Include="Tables\Post\RentalPost_Category_Mapping.sql" />
+    <Build Include="Tables\Retener\Retener.sql" />
+    <Build Include="Tables\Territories\Territories.sql" />
+    <Build Include="Tables\Schem\Auth.sql" />
+    <Build Include="Tables\Common\Setting.sql" />
+    <Build Include="Tables\Common\GenericAttribute.sql" />
+    <Build Include="ProcedureStored\UpdatePasswordUser.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <RefactorLog Include="Motel.Database.refactorlog" />
+  </ItemGroup>
+</Project>
